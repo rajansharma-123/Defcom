@@ -1,50 +1,91 @@
-# Welcome to your Expo app 👋
+﻿# DefCom
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+DefCom is a cross-platform chat and HQ dashboard application built with Expo (React Native) for the client and an Express + Socket.IO backend for real-time messaging. It provides group chats, user auth, message persistence, and a simple HQ dashboard for administration.
 
-## Get started
+**Repository layout**
 
-1. Install dependencies
+- `App.js`  Expo app entry
+- `backend/`  Express API, Socket.IO server and MongoDB models
+- `components/`, `screens/`, `navigation/`  mobile app source
+- `assets/`  images and icons
+- `scripts/reset-project.js`  helper script
 
-   ```bash
-   npm install
-   ```
+## Key features
 
-2. Start the app
+- Real-time group chat using Socket.IO
+- User registration and authentication
+- Message history stored in MongoDB
+- Admin/HQ routes and dashboard endpoints
 
-   ```bash
-   npx expo start
-   ```
+## Prerequisites
 
-In the output, you'll find options to open the app in a
+- Node.js >= 18 and npm
+- MongoDB (local or Atlas)
+- (Optional) Expo CLI for native builds: `npm install -g expo-cli`
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Quick start (development)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+1. Install root dependencies
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Backend setup
 
-## Learn more
+```bash
+cd backend
+npm install
+# create a .env file with at least MONGODB_URI (and optional PORT)
+# e.g. MONGODB_URI=mongodb://localhost:27017/defcom
+npm run start # or: node src/server.js
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+3. Start the mobile app (from project root)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm start
+# or for platform-specific:
+npm run android
+npm run ios
+```
 
-## Join the community
+The client connects to the backend API and Socket.IO server. If running backend on another host/port, update the API base URL in `services/api.js` and the socket URL in `services/socket.js`.
 
-Join our community of developers creating universal apps.
+## Environment variables
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Create `backend/.env` with values such as:
+
+- `MONGODB_URI`  MongoDB connection string
+- `PORT`  backend port (default 5000)
+- `NODE_ENV`  `development` or `production`
+
+## Useful commands
+
+- `npm install`  install client deps
+- `cd backend && npm install`  install backend deps
+- `npm start`  runs the Expo dev server
+
+## Deploy & production notes
+
+- Deploy the backend to a Node hosting service (Heroku, Render, Fly, etc.) and point the client socket/API URLs to the deployed backend.
+- Use a managed MongoDB (Atlas) for production.
+
+## Contributing
+
+1. Fork the repo and create a feature branch
+2. Open a pull request with a clear description
+
+## License
+
+Specify your license here (e.g., MIT).
+
+---
+
+If you'd like, I can also:
+
+- Add a `.env.example` file in `backend/`
+- Update `.gitignore` to ensure `node_modules/` and `.expo/` are excluded
+- Create a basic GitHub Actions workflow for CI
+
+Tell me which of these you'd like next.
